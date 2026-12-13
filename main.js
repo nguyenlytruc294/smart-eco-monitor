@@ -55,8 +55,8 @@ function pill(r,d,t,on,txtOn,txtOff){
 }
 function render(){
  const c=hist[hist.length-1];
- if(c){ST('vT',c.temp.toFixed(1)+'°C');ST('vL',Math.round(c.level)+'%');ST('vH',Math.round(c.hum)+'%');dlt('dT','tT','temp','°C',1,440);dlt('dL','tL','level','%',0,845.5);dlt('dH','tH','hum','%',0,1263.5);
-  $('sr').textContent='Nhiệt độ nước '+c.temp.toFixed(1)+' độ C, mực nước '+Math.round(c.level)+' phần trăm, độ ẩm không khí '+Math.round(c.hum)+' phần trăm.';}
+ if(c){const ok=c.level>=50;ST('vT',c.temp.toFixed(1)+'°C');ST('vL',ok?'ĐỦ':'THẤP',ok?'#050c28':'#d9304f');ST('vH',Math.round(c.hum)+'%');dlt('dT','tT','temp','°C',1,440);ST('dL',ok?'Phao: đủ nước':'Phao: thiếu nước',ok?'#1b7a47':'#d9304f');$('tL').setAttribute('points','');dlt('dH','tH','hum','%',0,1263.5);
+  $('sr').textContent='Nhiệt độ nước '+c.temp.toFixed(1)+' độ C, mực nước '+(ok?'đủ':'thấp')+', độ ẩm không khí '+Math.round(c.hum)+' phần trăm.';}
  ST('cnT',online?'Đang kết nối':'Mất kết nối');$('cnD').setAttribute('fill',online?'#14a569':'#f0457b');
  pill('pE','eD','eT',online,'Trực tuyến','Mất kết nối');
  pill('pP','pD','pT',pump,'Đang chạy','Đã tắt');
