@@ -118,14 +118,51 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const demo=!CFG.API;
 let hist=[],pump=true,online=true,range=1,last=new Date(),pumpLock=0;
 if(demo){const n=Date.now();for(let i=144;i>=0;i--)hist.push({t:n-i*6e5,temp:27+.6*Math.sin(i/9)+Math.random()*.1,level:80+3*Math.sin(i/7),hum:68+2*Math.sin(i/11)});}
-async function poll(){
- try{
-  let p;
-  if(demo){const l=hist[hist.length-1];p={temp:clamp(l.temp+(Math.random()-.5)*.2,26,28.5),level:clamp(l.level+(Math.random()-.5)*2,74,86),hum:clamp(l.hum+(Math.random()-.5)*1.2,63,73)};}
-  else{const r=await fetch(CFG.API+'/status.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();const tsMs=j&&j.ts?(j.ts<1e12?j.ts*1000:j.ts):0;if(!j||!tsMs||Math.abs(Date.now()-tsMs)>30000)throw 0;p={temp:+j.temp,level:+j.level,hum:+j.humidity};if(typeof j.pump==='boolean'&&Date.now()>pumpLock)pump=j.pump;}
-  hist.push({t:Date.now(),temp:p.temp,level:p.level,hum:p.hum});if(hist.length>2000)hist.shift();last=new Date();online=true;
- }catch(e){online=false}
- render();
+async function poll() {
+    try {
+        let p;
+        if (demo) {
+            const l = hist[hist.length - 1];
+            p = {
+                temp: clamp(l.temp + (Math.random() - .5) * .2, 26, 28.5),
+                level: clamp(l.level + (Math.random() - .5) * 2, 74, 86),
+                hum: clamp(l.hum + (Math.random() - .5) * 1.2, 63, 73)
+            };
+        } else {
+            const r = await fetch(CFG.API + '/status.json', {
+                cache: 'no-store'
+            });
+            if (!r.ok)
+                throw 0;
+            const j = await r.json();
+            if (!j)
+                throw 0;
+            const tsRaw = Number(j.ts);
+            const tsMs = tsRaw ? (tsRaw < 1e12 ? tsRaw * 1000 : tsRaw) : 0;
+            if (!tsMs || Math.abs(Date.now() - tsMs) > 300000)
+                throw 0;
+            p = {
+                temp: Number(j.temp),
+                level: Number(j.level),
+                hum: Number(j.humidity)
+            };
+            if (typeof j.pump === 'boolean' && Date.now() > pumpLock)
+                pump = j.pump;
+        }
+        hist.push({
+            t: Date.now(),
+            temp: p.temp,
+            level: p.level,
+            hum: p.hum
+        });
+        if (hist.length > 2000)
+            hist.shift();
+        last = new Date();
+        online = true;
+    } catch (e) {
+        online = false
+    }
+    render();
 }
 function dlt(idT,idP,key,unit,dig,cx){
  const c=hist[hist.length-1];if(!c)return;
