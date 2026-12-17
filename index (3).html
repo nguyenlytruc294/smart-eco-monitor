@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Eco-Monitor</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';document.head.appendChild(s)"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:linear-gradient(90deg,#e6f7ef,#fdeef4);overflow:hidden;font-family:Roboto,Arial,sans-serif}
+.stage{position:fixed;left:50%;top:50%;width:min(100vw,calc(100dvh*1.5));height:min(100dvh,calc(100vw/1.5));transform:translate(-50%,-50%);container-type:size;--u:calc(100cqw/1536);--v:calc(100cqh/1024)}
+@media (orientation:portrait){.stage{width:min(100dvh,calc(100vw*1.5));height:min(100vw,calc(100dvh/1.5));transform:translate(-50%,-50%) rotate(90deg)}}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage text{font-family:Roboto,Arial,sans-serif}
+.tabs{position:absolute;left:calc(1225*var(--u));top:calc(320*var(--v));width:calc(275*var(--u));height:calc(40*var(--v));display:flex;background:#fff;border:calc(1.5*var(--u)) solid #f1dbe5;border-radius:calc(20*var(--u));overflow:hidden}
+.tabs button{flex:none;height:100%;border:0;background:none;padding:0;color:#1e2a44;font-family:Roboto,Arial,sans-serif;font-weight:500;font-size:calc(19*var(--u));cursor:pointer}
+.tabs button:nth-child(1){width:calc(68*var(--u))}.tabs button:nth-child(2){width:calc(67*var(--u))}.tabs button:nth-child(3),.tabs button:nth-child(4){width:calc(70*var(--u))}
+.tabs .on{background:#fd71a0;color:#fff;border-radius:calc(20*var(--u))}
+.bb{position:absolute;top:calc(798*var(--v));width:calc(139.2*var(--u));height:calc(128*var(--v));border:0;border-radius:calc(22*var(--u));background:transparent;cursor:pointer}
+.bb:hover{background:#ffffff26}.bb:active{background:#0000001f}.bb:focus-visible,.tabs button:focus-visible{outline:3px solid #14a569;outline-offset:-3px}
+#bP{left:calc(969.8*var(--u))}#bR{left:calc(1126.2*var(--u))}
+#bP.poff{background:#ffffff66}
+.spin{animation:sp .8s linear}@keyframes sp{50%{background:#ffffff40}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.nv button{position:absolute;left:calc(15*var(--u));width:calc(210*var(--u));height:calc(56*var(--v));border:0;border-radius:calc(24*var(--u));background:transparent;cursor:pointer}
+.nv button:hover{background:#14a56922}.nv button:active{background:#14a56940}
+.nv button.on{box-shadow:inset 0 0 0 calc(3*var(--u)) #14a569}
+.nv button:focus-visible{outline:3px solid #14a569;outline-offset:-3px}
+.hl{position:absolute;pointer-events:none;opacity:0;border:calc(5*var(--u)) solid #14a569;border-radius:calc(24*var(--u));box-shadow:0 0 calc(28*var(--u)) #14a569aa}
+.hl.show{animation:hl 2s ease}
+@keyframes hl{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.md{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0b153066;z-index:5}
+.md.open{display:flex}
+.mc{width:calc(520*var(--u));background:#fff;border-radius:calc(24*var(--u));padding:calc(32*var(--u));display:flex;flex-direction:column;gap:calc(18*var(--v));font-size:calc(22*var(--u));color:#14213d;box-shadow:0 calc(10*var(--u)) calc(40*var(--u)) #0004}
+.mc h2{margin:0;font-size:calc(32*var(--u));color:#14a569}
+.mc label{display:flex;justify-content:space-between;align-items:center}
+.mc select,.mc button{font:inherit;padding:calc(10*var(--v)) calc(16*var(--u));border-radius:calc(12*var(--u));border:calc(1.5*var(--u)) solid #cfd8e3;background:#fff;color:inherit;cursor:pointer}
+.mc .x{background:#14a569;color:#fff;border:0}
+
+</style>
+<style>
+.stage{inset:auto;left:50%;top:50%;width:min(100vw,calc(100dvh*1.5));height:min(100dvh,calc(100vw/1.5));transform:translate(-50%,-50%)}
+@media (orientation:portrait){.stage{width:min(100dvh,calc(100vw*1.5));height:min(100vw,calc(100dvh/1.5));transform:translate(-50%,-50%) rotate(90deg)}}
+</style>
+</head>
+<body>
+<div class="stage">
+<h1 class="sr">Smart Eco-Monitor</h1>
+<img alt="" src="background.jpg">
+<svg viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
+<circle id="cnD" cx="1257" cy="58" r="6" fill="#14a569"/>
+<text id="cnT" x="1153.0" y="62" font-size="15.5" font-weight="500" fill="#1a6b49" lengthAdjust="spacingAndGlyphs" data-k="7.8182">Đang kết nối</text>
+<text id="tm" x="1362.0" y="54" font-size="19.7" font-weight="700" fill="#0b1530" lengthAdjust="spacingAndGlyphs" data-k="11.0000">14:37:25</text>
+<text id="dt" x="1361.0" y="77" font-size="17" font-weight="500" fill="#0b1530" lengthAdjust="spacingAndGlyphs" data-k="8.6957">02/12/2026</text>
+<text id="vT" x="432.0" y="226" font-size="42.5" font-weight="700" fill="#050c28" lengthAdjust="spacingAndGlyphs" data-k="24.4444">27.0°C</text>
+<text id="vL" x="838.0" y="226" font-size="42.5" font-weight="700" fill="#050c28" lengthAdjust="spacingAndGlyphs" data-k="22.1622">80%</text>
+<text id="vH" x="1256.0" y="226" font-size="42.5" font-weight="700" fill="#050c28" lengthAdjust="spacingAndGlyphs" data-k="21.8919">68%</text>
+<polygon id="tT" fill="#fd4081"/><polygon id="tL" fill="#21b691"/><polygon id="tH" fill="#2bae8b"/>
+<text id="dT" x="455.0" y="259" font-size="19" font-weight="500" fill="#0b1530" lengthAdjust="spacingAndGlyphs" data-k="9.9441">+0.2°C (1h)</text>
+<text id="dL" x="861.0" y="259" font-size="19" font-weight="500" fill="#0b1530" lengthAdjust="spacingAndGlyphs" data-k="9.3793">+5% (1h)</text>
+<text id="dH" x="1279.0" y="259" font-size="19" font-weight="500" fill="#0b1530" lengthAdjust="spacingAndGlyphs" data-k="9.2414">+1% (1h)</text>
+<rect id="pE" x="408.5" y="807" width="111.8" height="39" rx="19.5" fill="#d9fbd6"/><circle id="eD" cx="421.5" cy="827" r="6" fill="#1cb65e"/>
+<text id="eT" x="438.5" y="832" font-size="16.5" font-weight="500" fill="#1b7a47" lengthAdjust="spacingAndGlyphs" data-k="7.0807">Trực tuyến</text>
+<rect id="pP" x="408.5" y="862" width="111.8" height="39" rx="19.5" fill="#d9fbd6"/><circle id="pD" cx="421.5" cy="881.5" r="6" fill="#1cb65e"/>
+<text id="pT" x="438.5" y="887" font-size="16.5" font-weight="500" fill="#1b7a47" lengthAdjust="spacingAndGlyphs" data-k="7.3416">Đang chạy</text>
+<text id="iN" x="734.4" y="826" font-size="17.5" font-weight="400" fill="#1b1f33" lengthAdjust="spacingAndGlyphs" data-k="7.4957">Smart Eco-Monitor</text>
+<text id="iV" x="734.4" y="857" font-size="17.5" font-weight="400" fill="#1b1f33" lengthAdjust="spacingAndGlyphs" data-k="7.4514">v1.0.0</text>
+<text id="iP" x="734.4" y="887" font-size="17.5" font-weight="400" fill="#1b1f33" lengthAdjust="spacingAndGlyphs" data-k="7.5026">192.168.4.1</text>
+<text id="iT" x="734.4" y="918" font-size="17.5" font-weight="400" fill="#1b1f33" lengthAdjust="spacingAndGlyphs" data-k="8.1479">02/12/2026 14:37:25</text>
+<g fill="none" stroke="#2bbf9a" stroke-width="3" stroke-linejoin="round"><rect x="1319" y="758" width="10" height="10" rx="2"/><rect x="1333" y="758" width="10" height="10" rx="2"/><rect x="1319" y="772" width="10" height="10" rx="2"/></g><rect x="1334" y="773" width="8" height="8" rx="1.5" fill="#2bbf9a"/>
+<text x="1352" y="778" font-size="21" font-weight="700" fill="#14213d">Quét mã QR</text>
+<rect x="1341" y="796" width="128" height="128" rx="12" fill="#fff" stroke="#e6e9ee" stroke-width="1.5"/><g id="qr" transform="translate(1349,804)" fill="#0b1530"></g>
+<g id="cg"></g>
+</svg>
+<div class="tabs" role="group" aria-label="Khoảng thời gian"><button class="on" data-r="1">1h</button><button data-r="6">6h</button><button data-r="12">12h</button><button data-r="24">24h</button></div>
+<button class="bb" id="bP" aria-label="Bật hoặc tắt bơm nước"></button>
+<button class="bb" id="bR" aria-label="Làm mới dữ liệu"></button>
+<nav class="nv" aria-label="Menu chính">
+<button class="on" data-go="home" style="top:calc(332*var(--v));height:calc(62*var(--v))" aria-label="Trang chủ"></button>
+<button data-go="chart" style="top:calc(408*var(--v))" aria-label="Biểu đồ dữ liệu"></button>
+<button data-go="set" style="top:calc(473*var(--v))" aria-label="Cài đặt"></button>
+<button data-go="info" style="top:calc(538*var(--v))" aria-label="Thông tin thiết bị"></button>
+</nav>
+<div class="hl" id="hl"></div>
+<div class="md" id="md" role="dialog" aria-label="Cài đặt"><div class="mc"><h2>Cài đặt</h2>
+<label>Làm mới dữ liệu mỗi <select id="mdP"><option value="3000" selected>3 giây</option><option value="5000">5 giây</option><option value="10000">10 giây</option></select></label>
+<button id="mdC">Xóa dữ liệu biểu đồ</button>
+<button id="mdX" class="x">Đóng</button></div></div>
+<p class="sr" id="sr" aria-live="polite"></p>
+</div>
+<script>
+// CẤU HÌNH: để trống API = dữ liệu mô phỏng. Khi ESP32 sẵn sàng, điền địa chỉ, ví dụ 'http://192.168.1.50'
+// ESP32 trả JSON tại GET /api/status: {"temp":27.0,"level":80,"humidity":68,"pump":true}
+// Lệnh bơm: GET /api/pump?on=1 hoặc on=0
+// URL: địa chỉ in vào mã QR. Để trống = tự dùng địa chỉ trang hiện tại.
+const CFG={API:'https://smart-eco-monitor-default-rtdb.asia-southeast1.firebasedatabase.app',POLL:3000,URL:''};
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
+const U={'.':.5,'°':.75,'C':1.15,'%':1.7,':':.5,'/':.6,' ':.5,'+':.95,'-':.6,'(':.55,')':.55,'h':1};
+const wu=s=>[...s].reduce((a,c)=>a+(U[c]!==undefined?U[c]:1),0);
+function ST(id,s,fill){const e=$(id);e.textContent=s;e.setAttribute('textLength',(+e.dataset.k*wu(s)).toFixed(1));if(fill)e.setAttribute('fill',fill);}
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const full=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const demo=!CFG.API;
+let hist=[],pump=true,online=true,range=1,last=new Date(),pumpLock=0;
+if(demo){const n=Date.now();for(let i=144;i>=0;i--)hist.push({t:n-i*6e5,temp:27+.6*Math.sin(i/9)+Math.random()*.1,level:80+3*Math.sin(i/7),hum:68+2*Math.sin(i/11)});}
+async function poll(){
+ try{
+  let p;
+  if(demo){const l=hist[hist.length-1];p={temp:clamp(l.temp+(Math.random()-.5)*.2,26,28.5),level:clamp(l.level+(Math.random()-.5)*2,74,86),hum:clamp(l.hum+(Math.random()-.5)*1.2,63,73)};}
+  else{const r=await fetch(CFG.API+'/status.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||!j.ts||Math.abs(Date.now()-j.ts)>30000)throw 0;p={temp:+j.temp,level:+j.level,hum:+j.humidity};if(typeof j.pump==='boolean'&&Date.now()>pumpLock)pump=j.pump;}
+  hist.push({t:Date.now(),temp:p.temp,level:p.level,hum:p.hum});if(hist.length>2000)hist.shift();last=new Date();online=true;
+ }catch(e){online=false}
+ render();
+}
+function dlt(idT,idP,key,unit,dig,cx){
+ const c=hist[hist.length-1];if(!c)return;
+ const tg=c.t-36e5,base=hist.reduce((a,b)=>Math.abs(b.t-tg)<Math.abs(a.t-tg)?b:a),d=c[key]-base[key];
+ ST(idT,(d>=0?'+':'')+d.toFixed(dig)+unit+' (1h)');
+ $(idP).setAttribute('points',d<0?(cx-7.5)+',247 '+(cx+7.5)+',247 '+cx+',261':(cx-7.5)+',261 '+(cx+7.5)+',261 '+cx+',247');
+}
+function chart(){
+ const x0=860,dx=150.25,yb=672,ys=2.57,Y=v=>yb-ys*v,X=k=>x0+dx*k,now=Date.now(),span=range*36e5;
+ const near=t=>hist.length?hist.reduce((a,b)=>Math.abs(b.t-t)<Math.abs(a.t-t)?b:a):null;
+ let s='';
+ for(let v=0;v<=100;v+=20){
+  if(v)s+='<line x1="'+x0+'" x2="'+X(4)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#dfe4ec" stroke-width="1.4"/>';
+  s+='<text x="836" y="'+(Y(v)+7.5)+'" text-anchor="end" font-size="19.7" font-weight="500" fill="#1b2236" textLength="'+(10.3*String(v).length)+'" lengthAdjust="spacingAndGlyphs">'+v+'</text>';
+ }
+ const P=[];
+ for(let k=0;k<5;k++){
+  const t=now-span+span*k/4,lb=hm(new Date(t));P.push(near(t));
+  if(k)s+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+Y(100)+'" y2="'+yb+'" stroke="#dfe4ec" stroke-width="1.4"/>';
+  s+='<text x="'+X(k)+'" y="701" text-anchor="middle" font-size="17" font-weight="500" fill="#1b2236" textLength="'+(8.9*wu(lb)).toFixed(1)+'" lengthAdjust="spacingAndGlyphs">'+lb+'</text>';
+ }
+ s+='<line x1="'+x0+'" x2="'+x0+'" y1="'+Y(100)+'" y2="'+yb+'" stroke="#6c788f" stroke-width="1.8"/><line x1="'+x0+'" x2="'+X(4)+'" y1="'+yb+'" y2="'+yb+'" stroke="#6c788f" stroke-width="1.8"/>';
+ [['temp','#fe3076'],['level','#1c9ca8']].forEach(function(a){
+  const key=a[0],col=a[1];
+  s+='<polyline fill="none" stroke="'+col+'" stroke-width="4.2" stroke-linejoin="round" points="'+P.map((h,k)=>X(k)+','+Y(h?h[key]:0)).join(' ')+'"/>';
+  P.forEach((h,k)=>{s+='<circle cx="'+X(k)+'" cy="'+Y(h?h[key]:0)+'" r="6" fill="'+col+'"/>';});
+ });
+ $('cg').innerHTML=s;
+}
+function pill(r,d,t,on,txtOn,txtOff){
+ $(r).setAttribute('fill',on?'#d9fbd6':'#ffe0ea');$(d).setAttribute('fill',on?'#1cb65e':'#f0457b');ST(t,on?txtOn:txtOff,on?'#1b7a47':'#b8184f');
+}
+function render(){
+ const c=hist[hist.length-1];
+ if(c){const ok=c.level>=50;ST('vT',c.temp.toFixed(1)+'°C');ST('vL',ok?'ĐỦ':'THẤP',ok?'#050c28':'#d9304f');ST('vH',Math.round(c.hum)+'%');dlt('dT','tT','temp','°C',1,440);ST('dL',ok?'Phao: đủ nước':'Phao: thiếu nước',ok?'#1b7a47':'#d9304f');$('tL').setAttribute('points','');dlt('dH','tH','hum','%',0,1263.5);
+  $('sr').textContent='Nhiệt độ nước '+c.temp.toFixed(1)+' độ C, mực nước '+(ok?'đủ':'thấp')+', độ ẩm không khí '+Math.round(c.hum)+' phần trăm.';}
+ ST('cnT',online?'Đang kết nối':'Mất kết nối');$('cnD').setAttribute('fill',online?'#14a569':'#f0457b');
+ pill('pE','eD','eT',online,'Trực tuyến','Mất kết nối');
+ pill('pP','pD','pT',pump,'Đang chạy','Đã tắt');
+ $('bP').classList.toggle('poff',!pump);
+ ST('iP',demo?'192.168.4.1':'Internet');ST('iT',full(last));
+ chart();
+}
+function tick(){const d=new Date();ST('tm',pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()));ST('dt',pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear());}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');range=+b.dataset.r;chart();});
+$('bP').onclick=()=>{if(demo){pump=!pump;render();return;}const pin=prompt('Nhập mã PIN để điều khiển bơm:');if(!pin)return;const on=!pump;fetch(CFG.API+'/cmd.json',{method:'PUT',body:JSON.stringify({on:on,pin:pin,t:Date.now()})}).then(r=>{if(!r.ok){alert('Sai mã PIN');return;}pump=on;pumpLock=Date.now()+8000;render();}).catch(()=>alert('Không gửi được lệnh, kiểm tra mạng.'));};
+$('bR').onclick=()=>{const b=$('bR');b.classList.add('spin');poll();setTimeout(()=>b.classList.remove('spin'),800);};
+function drawQR(){
+ if(typeof qrcode==='undefined')return false;
+ const q=qrcode(0,'M');q.addData(CFG.URL||location.href.split('#')[0]);q.make();
+ const n=q.getModuleCount(),c=112/n;let s='';
+ for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))s+='<rect x="'+(k*c).toFixed(2)+'" y="'+(r*c).toFixed(2)+'" width="'+(c+.3).toFixed(2)+'" height="'+(c+.3).toFixed(2)+'"/>';
+ $('qr').innerHTML=s;return true;
+}
+let qt=0;const qi=setInterval(()=>{if(drawQR()||++qt>30)clearInterval(qi)},400);
+let pt=setInterval(poll,CFG.POLL);setInterval(tick,1000);tick();poll();
+
+// ---- Menu bên trái ----
+const R={chart:[787,306,728,418],info:[553,740,377,200]};
+function flash(k){const e=$('hl'),r=R[k];if(!r)return;e.style.left='calc('+r[0]+'*var(--u))';e.style.top='calc('+r[1]+'*var(--v))';e.style.width='calc('+r[2]+'*var(--u))';e.style.height='calc('+r[3]+'*var(--v))';e.classList.remove('show');void e.offsetWidth;e.classList.add('show');}
+function nav(k){document.querySelectorAll('.nv button').forEach(b=>b.classList.toggle('on',b.dataset.go===k));$('md').classList.toggle('open',k==='set');if(k==='chart'||k==='info')flash(k);if(k==='home')$('hl').classList.remove('show');}
+document.querySelectorAll('.nv button').forEach(b=>b.onclick=()=>nav(b.dataset.go));
+$('mdX').onclick=()=>nav('home');
+$('md').onclick=e=>{if(e.target===$('md'))nav('home')};
+$('mdP').onchange=e=>{clearInterval(pt);pt=setInterval(poll,+e.target.value)};
+$('mdC').onclick=()=>{hist=[];chart();const b=$('mdC');b.textContent='Đã xóa';setTimeout(()=>{b.textContent='Xóa dữ liệu biểu đồ'},1500)};
+
+</script>
+</body>
+</html>
