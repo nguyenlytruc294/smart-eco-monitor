@@ -122,7 +122,7 @@ async function poll(){
  try{
   let p;
   if(demo){const l=hist[hist.length-1];p={temp:clamp(l.temp+(Math.random()-.5)*.2,26,28.5),level:clamp(l.level+(Math.random()-.5)*2,74,86),hum:clamp(l.hum+(Math.random()-.5)*1.2,63,73)};}
-  else{const r=await fetch(CFG.API+'/status.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||!j.ts||Math.abs(Date.now()-j.ts)>30000)throw 0;p={temp:+j.temp,level:+j.level,hum:+j.humidity};if(typeof j.pump==='boolean'&&Date.now()>pumpLock)pump=j.pump;}
+  else{const r=await fetch(CFG.API+'/status.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();const tsMs=j&&j.ts?(j.ts<1e12?j.ts*1000:j.ts):0;if(!j||!tsMs||Math.abs(Date.now()-tsMs)>30000)throw 0;p={temp:+j.temp,level:+j.level,hum:+j.humidity};if(typeof j.pump==='boolean'&&Date.now()>pumpLock)pump=j.pump;}
   hist.push({t:Date.now(),temp:p.temp,level:p.level,hum:p.hum});if(hist.length>2000)hist.shift();last=new Date();online=true;
  }catch(e){online=false}
  render();
