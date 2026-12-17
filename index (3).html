@@ -42,6 +42,11 @@ body{margin:0;background:linear-gradient(90deg,#e6f7ef,#fdeef4);overflow:hidden;
 .mc select,.mc button{font:inherit;padding:calc(10*var(--v)) calc(16*var(--u));border-radius:calc(12*var(--u));border:calc(1.5*var(--u)) solid #cfd8e3;background:#fff;color:inherit;cursor:pointer}
 .mc .x{background:#14a569;color:#fff;border:0}
 
+
+.stage>img.mdl{inset:auto;left:calc(254*var(--u));top:calc(359*var(--v));width:calc(518*var(--u));height:calc(359*var(--v));object-fit:fill;border-radius:calc(14*var(--u));cursor:zoom-in;pointer-events:auto}
+.lb{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#000b;z-index:6;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:96%;max-height:96%;border-radius:calc(16*var(--u))}
 </style>
 <style>
 .stage{inset:auto;left:50%;top:50%;width:min(100vw,calc(100dvh*1.5));height:min(100dvh,calc(100vw/1.5));transform:translate(-50%,-50%)}
@@ -52,6 +57,7 @@ body{margin:0;background:linear-gradient(90deg,#e6f7ef,#fdeef4);overflow:hidden;
 <div class="stage">
 <h1 class="sr">Smart Eco-Monitor</h1>
 <img alt="" src="background.jpg">
+<img class="mdl" alt="Mô hình Smart Eco-Monitor thực tế (bấm để phóng to)" src="mohinh.jpg">
 <svg viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
 <circle id="cnD" cx="1257" cy="58" r="6" fill="#14a569"/>
 <text id="cnT" x="1153.0" y="62" font-size="15.5" font-weight="500" fill="#1a6b49" lengthAdjust="spacingAndGlyphs" data-k="7.8182">Đang kết nối</text>
@@ -91,6 +97,7 @@ body{margin:0;background:linear-gradient(90deg,#e6f7ef,#fdeef4);overflow:hidden;
 <label>Làm mới dữ liệu mỗi <select id="mdP"><option value="3000" selected>3 giây</option><option value="5000">5 giây</option><option value="10000">10 giây</option></select></label>
 <button id="mdC">Xóa dữ liệu biểu đồ</button>
 <button id="mdX" class="x">Đóng</button></div></div>
+<div class="lb" id="lb"><img alt="Mô hình Smart Eco-Monitor" src="mohinh.jpg"></div>
 <p class="sr" id="sr" aria-live="polite"></p>
 </div>
 <script>
@@ -184,6 +191,9 @@ $('md').onclick=e=>{if(e.target===$('md'))nav('home')};
 $('mdP').onchange=e=>{clearInterval(pt);pt=setInterval(poll,+e.target.value)};
 $('mdC').onclick=()=>{hist=[];chart();const b=$('mdC');b.textContent='Đã xóa';setTimeout(()=>{b.textContent='Xóa dữ liệu biểu đồ'},1500)};
 
+
+document.querySelector('.mdl').onclick=()=>$('lb').classList.add('open');
+$('lb').onclick=()=>$('lb').classList.remove('open');
 </script>
 </body>
 </html>
